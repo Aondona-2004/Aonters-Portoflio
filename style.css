@@ -69,7 +69,7 @@ body {
     font-weight: 500;
     transition: color 0.2s;
 }
-a{color: var(--text-muted);}
+a{color: var(--accent-color);}
 .nav-links a:hover {
     color: var(--accent-color);
 }
