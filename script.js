@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
     });
-
+   });
     // Close menu when switching to desktop screen
     window.addEventListener("resize", function () {
 
