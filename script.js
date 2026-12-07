@@ -1,7 +1,27 @@
 document.addEventListener('DOMContentLoaded', () => {
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
+// Design Catalog Filtering
+const catalogFilterButtons = document.querySelectorAll('.catalog-filter-btn');
+const catalogCards = document.querySelectorAll('.catalog-card');
 
+catalogFilterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        catalogFilterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const filterValue = button.getAttribute('data-filter');
+
+        catalogCards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (filterValue === 'all' || category === filterValue) {
+                card.classList.remove('is-hidden');
+            } else {
+                card.classList.add('is-hidden');
+            }
+        });
+    });
+});
     // =================================
     // RESPONSIVE NAVIGATION
     // =================================
@@ -72,4 +92,52 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     });
+    
+    // Design Lightbox Preview
+const lightbox = document.getElementById('design-lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxTag = document.getElementById('lightbox-tag');
+const lightboxTitle = document.getElementById('lightbox-title');
+const lightboxDesc = document.getElementById('lightbox-desc');
+const lightboxClose = document.getElementById('lightbox-close');
+
+if (lightbox && lightboxImg) {
+    catalogCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const img = card.querySelector('img');
+            const tag = card.querySelector('.catalog-tag');
+            const title = card.querySelector('h3');
+            const desc = card.querySelector('p');
+
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightboxTag.textContent = tag ? tag.textContent : '';
+            lightboxTitle.textContent = title ? title.textContent : '';
+            lightboxDesc.textContent = desc ? desc.textContent : '';
+
+            lightbox.hidden = false;
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    const closeLightbox = () => {
+        lightbox.hidden = true;
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+    };
+
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !lightbox.hidden) {
+            closeLightbox();
+        }
+    });
+}
 });
