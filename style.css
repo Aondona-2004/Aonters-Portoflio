@@ -115,6 +115,7 @@ a{color: var(--accent-color);}
 }
 
 /* Mobile navigation */
+/* Mobile navigation */
 @media (max-width: 768px) {
 
     .nav-container {
@@ -150,7 +151,7 @@ a{color: var(--accent-color);}
     }
 
     .nav-links.active {
-        max-height: 300px;
+        max-height: 360px;
         opacity: 1;
         visibility: visible;
     }
@@ -446,7 +447,87 @@ footer {
     color: var(--text-muted);
     font-size: 0.9rem;
 }
+/* Visual Editing & Graphic Layout Catalog */
+.catalog-filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
 
+.catalog-header p {
+    max-width: 780px;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+    font-size: 0.98rem;
+}
+
+.catalog-header p.catalog-tagline {
+    color: var(--text-main);
+    margin-top: 1rem;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.5rem;
+}
+
+.catalog-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.catalog-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-color);
+}
+
+.catalog-card.is-hidden {
+    display: none;
+}
+
+.catalog-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    background-color: #0f172a;
+}
+
+.catalog-body {
+    padding: 1.15rem 1.25rem 1.35rem;
+}
+
+.catalog-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.55rem;
+}
+
+.catalog-body h3 {
+    margin: 0.2rem 0 0.5rem;
+    font-size: 1.08rem;
+    color: var(--text-main);
+}
+
+.catalog-body p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
 /* Responsive Overrides */
 @media (max-width: 600px) {
     .hero h1 {
