@@ -6,8 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
 // RESPONSIVE NAVIGATION
 // =================================
 
-document.addEventListener("DOMContentLoaded", function () {
-
     const menuToggle = document.getElementById("menu-toggle");
     const navLinks = document.getElementById("nav-links");
 
@@ -27,7 +25,6 @@ document.addEventListener("DOMContentLoaded", function () {
             isOpen ? "Close navigation menu" : "Open navigation menu"
         );
 
-    });
 
     // Close menu when a navigation link is clicked
     navLinks.querySelectorAll("a").forEach(function (link) {
