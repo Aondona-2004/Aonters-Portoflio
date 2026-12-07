@@ -2,6 +2,83 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
 
+// =================================
+// RESPONSIVE NAVIGATION
+// =================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    if (!menuToggle || !navLinks) return;
+
+    // Toggle mobile menu
+    menuToggle.addEventListener("click", function () {
+
+        const isOpen = navLinks.classList.toggle("active");
+
+        menuToggle.classList.toggle("active", isOpen);
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+
+    });
+
+    // Close menu when a navigation link is clicked
+    navLinks.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            navLinks.classList.remove("active");
+            menuToggle.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+        });
+
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener("click", function (event) {
+
+        if (
+            !menuToggle.contains(event.target) &&
+            !navLinks.contains(event.target)
+        ) {
+
+            navLinks.classList.remove("active");
+            menuToggle.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+        }
+
+    });
+
+    // Close menu when switching to desktop screen
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 768) {
+
+            navLinks.classList.remove("active");
+            menuToggle.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+        }
+
+    });
+
+});
+
     // Project Card Filtering System
     filterButtons.forEach(button => {
         button.addEventListener('click', () => {
