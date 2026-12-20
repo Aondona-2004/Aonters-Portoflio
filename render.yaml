@@ -6,20 +6,28 @@ services:
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
-    envVars:
-      - key: NODE_VERSION
-        value: 20
-      - key: SMTP_HOST
-        sync: false
-      - key: SMTP_PORT
-        value: 587
-      - key: SMTP_SECURE
-        value: "false"
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_PASS
-        sync: false
-      - key: MAIL_FROM
-        sync: false
-      - key: MAIL_TO
-        value: aontersglobal@techpriest.com.ng
+    
+  envVars:
+    - key: NODE_VERSION
+      value: "20"
+
+    - key: SMTP_HOST
+      value: smtp.zoho.com
+
+    - key: SMTP_PORT
+      value: "587"
+
+    - key: SMTP_SECURE
+      value: "false"
+
+    - key: SMTP_USER
+      value: aontersglobal@techpriest.com.ng
+
+    - key: SMTP_PASS
+      sync: false
+
+    - key: MAIL_FROM
+      value: aontersglobal@techpriest.com.ng
+
+    - key: MAIL_TO
+      value: aontersglobal@techpriest.com.ng
