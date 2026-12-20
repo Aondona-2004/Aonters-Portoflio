@@ -3,7 +3,7 @@
   "name": "aonters-integrated-website",
   "version": "3.0.0",
   "private": true,
-  "description": "AONTERS Global Services website with secure Resend contact form delivery",
+  "description": "AONTERS Global Services website with secure Resend API contact form delivery",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
@@ -14,7 +14,6 @@
   "dependencies": {
     "express": "^5.1.0",
     "express-rate-limit": "^8.1.0",
-    "helmet": "^8.1.0",
-    "resend": "^6.0.0"
+    "helmet": "^8.1.0"
   }
 }
