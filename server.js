@@ -47,7 +47,6 @@ app.post('/api/contact', enquiryLimiter, async (req, res) => {
     const email = clean(req.body?.email, 254);
     const interest =
       clean(req.body?.interest, 120) || 'General enquiry';
-
     const message = clean(req.body?.message, 5000);
     const website = clean(req.body?.website, 200);
 
@@ -90,7 +89,7 @@ app.post('/api/contact', enquiryLimiter, async (req, res) => {
       {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
@@ -99,11 +98,18 @@ app.post('/api/contact', enquiryLimiter, async (req, res) => {
           reply_to: email,
           subject,
           text
-        })
+        }),
+        signal: AbortSignal.timeout(20000)
       }
     );
 
-    const result = await response.json();
+    let result = {};
+
+    try {
+      result = await response.json();
+    } catch {
+      result = {};
+    }
 
     if (!response.ok) {
       console.error(
@@ -117,7 +123,10 @@ app.post('/api/contact', enquiryLimiter, async (req, res) => {
       });
     }
 
-    console.log('AONTERS enquiry successfully submitted:', result.id);
+    console.log(
+      'AONTERS enquiry successfully submitted:',
+      result.id || 'ID unavailable'
+    );
 
     return res.status(200).json({
       message: 'Thank you. Your enquiry has been sent to AONTERS Global Services. We will respond through your email address.'
