@@ -1,17 +1,20 @@
+
 {
   "name": "aonters-integrated-website",
   "version": "3.0.0",
   "private": true,
-  "description": "AONTERS Global Services website with secure SMTP contact form delivery",
+  "description": "AONTERS Global Services website with secure Resend contact form delivery",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "express": "^5.1.0",
     "express-rate-limit": "^8.1.0",
     "helmet": "^8.1.0",
-    "nodemailer": "^7.0.10"
+    "resend": "^6.0.0"
   }
 }
