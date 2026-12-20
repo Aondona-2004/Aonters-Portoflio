@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082b52">
+  <meta name="description" content="Contact AONTERS Global Services about technology education, software development, automation, institutional solutions and partnerships.">
+  <meta name="robots" content="index, follow">
+  <title>Contact AONTERS Global Services</title>
+  <link rel="preload" as="image" href="images/aonters-hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html" aria-label="AONTERS Global Services home">
+      <img src="images/logo.png" alt="" width="44" height="44" class="brand-logo">
+      <span class="brand-name">AONTERS <b>GLOBAL</b><small> SERVICES</small></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-panel" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html" class="">Home</a><a href="about.html" class="">About</a><a href="education.html" class="">Education</a><a href="technology.html" class="">Technology</a><a href="solutions.html" class="">Solutions</a><a href="insights.html" class="">Insights</a><a href="contact.html" class="active" aria-current="page">Contact</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span aria-hidden="true">◐</span><span id="theme-label">Dark mode</span></button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero"><div class="container"><p class="eyebrow light-eyebrow">CONTACT AONTERS</p><h1>Let us understand what you need.</h1><p>Contact us about training, software, automation, institutional systems or a partnership. We receive enquiries at our official business email address.</p></div></section>
+<section class="section"><div class="container contact-layout">
+<div><p class="eyebrow">LET'S CONNECT</p><h2>Make the first conversation practical.</h2><p>Tell us what you need, who the work is for and the outcome you want. We will use your message to understand the request and respond through our business contact channel.</p>
+<div class="contact-detail"><span>Email</span><a href="mailto:aontersglobal@techpriest.com.ng">aontersglobal@techpriest.com.ng</a></div>
+<div class="contact-detail"><span>Areas of enquiry</span><p>Technology education · Software development · Automation · Institutional solutions · Partnerships</p></div>
+<p class="small-note">Our published email address is an active contact channel. Enquiries submitted through this form are sent to our official inbox through our secure mail service.</p>
+</div>
+<form class="contact-form" id="contact-form" data-endpoint="/api/contact">
+<label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" required>
+<label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+<label for="interest">What is your enquiry about?</label><select id="interest" name="interest"><option value="General enquiry">General enquiry</option><option value="Technology training">Technology training</option><option value="Software development">Software development</option><option value="Excel and automation">Excel and automation</option><option value="Institutional solution">Institutional solution</option><option value="Partnership">Partnership</option></select>
+<label for="message">How can we help?</label><textarea id="message" name="message" rows="5" minlength="10" maxlength="5000" required></textarea>
+<div class="form-trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree that AONTERS Global Services may use these details to respond to my enquiry.</span></label>
+<button class="button button-primary" type="submit">Send enquiry</button>
+<p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+</form>
+</div></section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand-footer" href="index.html">
+        <img src="images/logo.png" alt="" width="42" height="42" class="brand-logo">
+        <span class="brand-name">AONTERS <b>GLOBAL</b><small> SERVICES</small></span>
+      </a>
+      <p>We train people, build digital tools and improve the systems organisations rely on.</p>
+    </div>
+    <div><h3>Explore</h3><a href="about.html">About AONTERS</a><a href="education.html">Education</a><a href="technology.html">Technology</a><a href="solutions.html">Institutional solutions</a></div>
+    <div><h3>Connect</h3><a href="contact.html">Contact and enquiries</a><a href="mailto:aontersglobal@techpriest.com.ng">aontersglobal@techpriest.com.ng</a><a href="privacy.html">Privacy notice</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="current-year"></span> AONTERS Global Services. All rights reserved.</span><span>We learn. We build. We make technology work.</span></div>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>
