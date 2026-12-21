@@ -1,4 +1,3 @@
-
 const express = require('express');
 const helmet = require('helmet');
 const { rateLimit } = require('express-rate-limit');
@@ -9,6 +8,7 @@ const PORT = Number(process.env.PORT || 3000);
 
 const PUBLIC_DIR = __dirname;
 
+// Email configuration
 const RECIPIENT =
   process.env.MAIL_TO || 'aontersglobal@techpriest.com.ng';
 
@@ -16,12 +16,49 @@ const SENDER =
   process.env.MAIL_FROM ||
   'AONTERS Global <website@techpriest.com.ng>';
 
+// Authorized website domains
+const allowedOrigins = [
+  'https://aonters-portoflio.onrender.com',
+  'https://techpriest.name.ng',
+  'https://www.techpriest.name.ng'
+];
+
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
+// Security headers
 app.use(helmet({ contentSecurityPolicy: false }));
+
+// CORS configuration
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+
+  if (origin && allowedOrigins.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+
+    res.setHeader(
+      'Access-Control-Allow-Methods',
+      'GET, POST, OPTIONS'
+    );
+
+    res.setHeader(
+      'Access-Control-Allow-Headers',
+      'Content-Type, Accept'
+    );
+  }
+
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
+
+// Request parsing
 app.use(express.json({ limit: '20kb' }));
 
+// Contact form rate limiting
 const enquiryLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
@@ -32,21 +69,26 @@ const enquiryLimiter = rateLimit({
   }
 });
 
+// Input cleaning
 function clean(value, max) {
   return String(value ?? '').trim().slice(0, max);
 }
 
+// Email validation
 function validEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) &&
     value.length <= 254;
 }
 
+// Contact form API
 app.post('/api/contact', enquiryLimiter, async (req, res) => {
   try {
     const name = clean(req.body?.name, 100);
     const email = clean(req.body?.email, 254);
+
     const interest =
       clean(req.body?.interest, 120) || 'General enquiry';
+
     const message = clean(req.body?.message, 5000);
     const website = clean(req.body?.website, 200);
 
@@ -57,6 +99,7 @@ app.post('/api/contact', enquiryLimiter, async (req, res) => {
       });
     }
 
+    // Validate enquiry
     if (
       name.length < 2 ||
       !validEmail(email) ||
@@ -67,6 +110,7 @@ app.post('/api/contact', enquiryLimiter, async (req, res) => {
       });
     }
 
+    // Check Resend API configuration
     if (!process.env.RESEND_API_KEY) {
       throw new Error('RESEND_API_KEY is missing.');
     }
@@ -84,14 +128,17 @@ app.post('/api/contact', enquiryLimiter, async (req, res) => {
       message
     ].join('\n');
 
+    // Send email through Resend
     const response = await fetch(
       'https://api.resend.com/emails',
       {
         method: 'POST',
+
         headers: {
           Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
           'Content-Type': 'application/json'
         },
+
         body: JSON.stringify({
           from: SENDER,
           to: [RECIPIENT],
@@ -99,6 +146,7 @@ app.post('/api/contact', enquiryLimiter, async (req, res) => {
           subject,
           text
         }),
+
         signal: AbortSignal.timeout(20000)
       }
     );
@@ -111,6 +159,7 @@ app.post('/api/contact', enquiryLimiter, async (req, res) => {
       result = {};
     }
 
+    // Handle Resend errors
     if (!response.ok) {
       console.error(
         'Resend delivery error:',
@@ -141,6 +190,7 @@ app.post('/api/contact', enquiryLimiter, async (req, res) => {
   }
 });
 
+// Health check
 app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
@@ -149,15 +199,18 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+// Serve website files
 app.use(express.static(PUBLIC_DIR, {
   extensions: ['html'],
   maxAge: '1h'
 }));
 
+// Website fallback
 app.use((_req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 
-app.listen(PORT, () => {
+// Start server
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`AONTERS website listening on port ${PORT}`);
 });
