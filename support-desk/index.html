@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AONTERS Support Desk</title><link rel="stylesheet" href="admin.css"></head>
+<body><main class="wrap"><header><div><p class="eyebrow">AONTERS GLOBAL SERVICES</p><h1>Customer Support Desk</h1><p>Review chatbot enquiries, case status and conversation records.</p></div></header>
+<section class="login card"><label>Render API URL<input id="api" type="url" placeholder="https://your-service.onrender.com"></label><label>Staff API key<input id="key" type="password" autocomplete="current-password" placeholder="Enter your staff API key"></label><button id="connect">Connect to support desk</button><p id="notice" role="status"></p></section>
+<section id="workspace" hidden><div class="toolbar"><h2>Support cases</h2><button id="refresh">Refresh</button></div><div class="layout"><div class="card"><div id="tickets" class="tickets">Connect to load cases.</div></div><div class="card" id="detail"><p>Select a support case to inspect its conversation.</p></div></div></section>
+</main><script src="admin.js"></script></body></html>
