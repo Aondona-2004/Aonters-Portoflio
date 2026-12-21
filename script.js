@@ -63,7 +63,7 @@
     if (button) { button.disabled = true; button.textContent = "Sending…"; }
     if (feedback) feedback.textContent = "Sending your enquiry securely. Please wait.";
     try {
-      const response = await fetch(form.dataset.endpoint || "/api/contact", {
+      const response = await fetch(form.dataset.endpoint || "https://aonters-portoflio.onrender.com/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(payload)
